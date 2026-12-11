@@ -12,3 +12,5 @@ __pycache__/
 
 config.bat
 node_modules
+
+# Keep secrets and local editor settings out of git
