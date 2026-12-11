@@ -16,14 +16,19 @@ def create_app() -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        app.state.sentiment_service = SentimentService(settings)
-        logging.getLogger(__name__).info("Sentiment model loaded")
+        if not getattr(app.state, "sentiment_service", None):
+            app.state.sentiment_service = SentimentService(settings)
         yield
 
     app = FastAPI(title="Sentiment Analysis API", lifespan=lifespan)
+    app.state.sentiment_service = SentimentService(settings)
     app.include_router(analyze_router)
+
+    @app.get("/")
+    def root() -> dict[str, str]:
+        return {"status": "ok", "docs": "/docs", "health": "/health"}
+
     return app
 
 
 app = create_app()
-

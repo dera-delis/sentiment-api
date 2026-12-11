@@ -14,7 +14,9 @@ class Settings(BaseSettings):
     )
 
     model_name: str = "distilbert-base-uncased-finetuned-sst-2-english"
-    model_path: str = "/app/model"
+    hf_token: str | None = None
+    hf_api_url: str = "https://router.huggingface.co/hf-inference/models"
+    hf_timeout: float = 15.0
     neutral_margin: float = 0.1
     log_level: str = "INFO"
 
@@ -22,4 +24,3 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
-
