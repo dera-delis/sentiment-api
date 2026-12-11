@@ -1,14 +1,16 @@
 # Sentiment Analysis API
 
-![Cloud Run](https://img.shields.io/badge/deploy-Cloud%20Run-4285F4)
+[![Vercel](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel)](https://sentiment-api-phi-livid.vercel.app)
 ![Python](https://img.shields.io/badge/python-3.11-3776AB)
 
-Production-grade FastAPI microservice that runs transformer-based sentiment analysis using
-`distilbert-base-uncased-finetuned-sst-2-english`.
+Production-grade FastAPI microservice for sentiment analysis powered by
+`distilbert-base-uncased-finetuned-sst-2-english` (via Hugging Face Inference API) with
+a built-in VADER fallback, deployed on Vercel.
 
 ## Tech Stack
 - FastAPI (Python 3.11)
-- Hugging Face Transformers
+- Vercel Serverless Functions
+- Hugging Face Inference API (`distilbert-base-uncased-finetuned-sst-2-english`) + VADER fallback
 - Pydantic
 - Uvicorn
 - Docker + docker-compose
@@ -41,8 +43,8 @@ Rules:
 `GET /health` → `{ "status": "ok" }`
 
 ## Production
-- Base URL: `https://sentiment-api-742824180889.us-central1.run.app`
-- Docs: `https://sentiment-api-742824180889.us-central1.run.app/docs`
+- Base URL: [https://sentiment-api-phi-livid.vercel.app](https://sentiment-api-phi-livid.vercel.app)
+- Docs: [https://sentiment-api-phi-livid.vercel.app/docs](https://sentiment-api-phi-livid.vercel.app/docs)
 
 ## Local Run
 ```bash
